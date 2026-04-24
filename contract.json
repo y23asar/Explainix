@@ -1,0 +1,97 @@
+{
+  "project": "Explainix",
+  "description": "This file defines the exact data format passed between each module. Every team member must follow this contract when building their module.",
+
+  "workflow": "Frontend → Backend → AI Module → Voice Module → Video Module → Frontend",
+
+  "modules": {
+
+    "ai_module": {
+      "owner": "AI Engineer (Kathir)",
+      "file": "backend/ai/index.js",
+      "function": "generateScript(topic, format)",
+      "input": {
+        "topic": "string  → example: 'black holes'",
+        "format": "string  → example: 'video'"
+      },
+      "output": {
+        "title": "string",
+        "topic": "string",
+        "format": "string",
+        "scenes": [
+          { "scene": 1, "type": "Hook",        "content": "string" },
+          { "scene": 2, "type": "Explanation", "content": "string" },
+          { "scene": 3, "type": "Example",     "content": "string" },
+          { "scene": 4, "type": "Conclusion",  "content": "string" }
+        ],
+        "voiceScript": "string → full narration text for voice generation"
+      }
+    },
+
+    "voice_module": {
+      "owner": "Voice Generation Developer",
+      "file": "backend/voice/index.js",
+      "function": "generateVoice(voiceScript)",
+      "input": {
+        "voiceScript": "string → comes from ai_module output → voiceScript field"
+      },
+      "output": {
+        "audioUrl": "string → example: 'https://storage/audio/blackholes.mp3'"
+      }
+    },
+
+    "video_module": {
+      "owner": "Video Generation Developer",
+      "file": "backend/video/index.js",
+      "function": "generateVideo(scenes, audioUrl)",
+      "input": {
+        "scenes": "array → comes from ai_module output → scenes field",
+        "audioUrl": "string → comes from voice_module output → audioUrl field"
+      },
+      "output": {
+        "videoUrl": "string → example: 'https://storage/video/blackholes.mp4'"
+      }
+    },
+
+    "backend_route": {
+      "owner": "Backend API Developer",
+      "file": "backend/routes/generate.js",
+      "endpoint": "POST /api/generate",
+      "input": {
+        "topic": "string",
+        "format": "string"
+      },
+      "output": {
+        "success": true,
+        "script": "ai_module output",
+        "audioUrl": "voice_module output",
+        "videoUrl": "video_module output"
+      }
+    },
+
+    "database_module": {
+      "owner": "Database / Auth Developer",
+      "file": "backend/db/index.js",
+      "responsibilities": [
+        "User authentication",
+        "Save explanation history per user",
+        "Save quiz results",
+        "Track user progress"
+      ]
+    }
+
+  },
+
+  "sample_ai_output": {
+    "title": "Black Holes Explained",
+    "topic": "black holes",
+    "format": "video",
+    "scenes": [
+      { "scene": 1, "type": "Hook",        "content": "What if I told you there are places in space where even light cannot escape?" },
+      { "scene": 2, "type": "Explanation", "content": "A black hole forms when a massive star collapses under its own gravity, creating a region so dense that nothing around it can escape." },
+      { "scene": 3, "type": "Example",     "content": "Imagine squeezing the entire Earth into a ball smaller than a marble. The gravity would be so intense it would pull everything nearby in." },
+      { "scene": 4, "type": "Conclusion",  "content": "Black holes are one of the universe's greatest mysteries and scientists are still discovering new things about them every year." }
+    ],
+    "voiceScript": "What if I told you there are places in space where even light cannot escape? A black hole forms when a massive star collapses under its own gravity, creating a region so dense that nothing around it can escape. Imagine squeezing the entire Earth into a ball smaller than a marble. The gravity would be so intense it would pull everything nearby in. Black holes are one of the universe's greatest mysteries and scientists are still discovering new things about them every year."
+  }
+}
