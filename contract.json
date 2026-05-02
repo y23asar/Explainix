@@ -9,10 +9,11 @@
     "ai_module": {
       "owner": "AI Engineer (Kathir)",
       "file": "backend/ai/index.js",
-      "function": "generateScript(topic, format)",
+      "function": "generateScript(topic, format, difficultyLevel)",
       "input": {
         "topic": "string  → example: 'black holes'",
-        "format": "string  → example: 'video'"
+        "format": "string  → example: 'video'",
+        "difficultyLevel": "string (optional, default 'intermediate') → 'simplified' | 'intermediate' | 'advanced'"
       },
       "output": {
         "title": "string",
@@ -53,31 +54,99 @@
       }
     },
 
-    "backend_route": {
-      "owner": "Backend API Developer",
-      "file": "backend/routes/generate.js",
-      "endpoint": "POST /api/generate",
-      "input": {
-        "topic": "string",
-        "format": "string"
-      },
-      "output": {
-        "success": true,
-        "script": "ai_module output",
-        "audioUrl": "voice_module output",
-        "videoUrl": "video_module output"
-      }
-    },
-
     "database_module": {
       "owner": "Database / Auth Developer",
-      "file": "backend/db/index.js",
-      "responsibilities": [
-        "User authentication",
-        "Save explanation history per user",
-        "Save quiz results",
-        "Track user progress"
-      ]
+      "files": [
+        "backend/db/index.js",
+        "backend/db/schema.sql",
+        "backend/db/queries/",
+        "backend/middleware/auth.js",
+        "backend/controllers/",
+        "backend/routes/authRoutes.js",
+        "backend/routes/contentRoutes.js",
+        "backend/routes/quizRoutes.js",
+        "backend/routes/progressRoutes.js",
+        "backend/routes/analyticsRoutes.js"
+      ],
+      "endpoints": {
+        "POST /api/auth/register": {
+          "auth": false,
+          "input": {
+            "email": "string",
+            "password": "string",
+            "firstName": "string",
+            "lastName": "string",
+            "middleName": "string (optional)",
+            "countryRegion": "string (optional)",
+            "dobMonth": "number (optional)",
+            "dobDay": "number (optional)",
+            "dobYear": "number (optional)",
+            "role": "Student | Mentor",
+            "phone": "string (optional)",
+            "favoriteSubject": "string (optional)",
+            "stage": "School | College (optional)",
+            "stream": "string (optional)",
+            "degree": "string (optional)",
+            "ageBucket": "adult | teen | tween | kid (optional)",
+            "preferredFormat": "video | meme | quiz (optional, default 'video')"
+          },
+          "output": { "success": true, "token": "JWT string", "user": "user object" }
+        },
+        "POST /api/auth/login": {
+          "auth": false,
+          "input": { "email": "string", "password": "string" },
+          "output": { "success": true, "token": "JWT string", "user": "user object" }
+        },
+        "POST /api/content/generate": {
+          "auth": "Bearer JWT",
+          "input": { "topic": "string", "format": "string (optional, default 'video')" },
+          "output": {
+            "success": true,
+            "cached": "boolean — true if script came from cache (no OpenAI call made)",
+            "difficulty_level": "string — difficulty used for this generation",
+            "script": "ai_module output shape"
+          }
+        },
+        "GET /api/content/history": {
+          "auth": "Bearer JWT",
+          "query": { "limit": "number (optional, max 50)" },
+          "output": { "success": true, "history": "array of content records" }
+        },
+        "POST /api/quiz/submit": {
+          "auth": "Bearer JWT",
+          "input": {
+            "content_id": "UUID of the content this quiz is based on",
+            "score": "number — correct answers",
+            "total_questions": "number — total questions",
+            "answers": "array (optional) — [{ question, chosen, correct, is_correct }]"
+          },
+          "output": {
+            "success": true,
+            "score_percent": "number",
+            "new_difficulty_level": "simplified | intermediate | advanced",
+            "previous_difficulty_level": "string",
+            "message": "string — human-readable feedback"
+          }
+        },
+        "GET /api/quiz/history": {
+          "auth": "Bearer JWT",
+          "query": { "limit": "number (optional, max 50)" },
+          "output": { "success": true, "history": "array of quiz attempt records" }
+        },
+        "GET /api/progress": {
+          "auth": "Bearer JWT",
+          "output": {
+            "success": true,
+            "profile": "{ display_name, favorite_subject, difficulty_level, preferred_format, last_active_at }",
+            "progress": "{ topics_explored, total_quizzes_taken, average_score_percent }"
+          }
+        },
+        "GET /api/analytics/topics":  { "auth": false, "output": "top 10 topics by demand" },
+        "GET /api/analytics/scores":  { "auth": false, "output": "avg quiz score per topic" },
+        "GET /api/analytics/formats": { "auth": false, "output": "video/meme/quiz usage breakdown %" },
+        "GET /api/analytics/summary": { "auth": false, "output": "platform-wide stats" },
+        "GET /api/analytics/trend":   { "auth": "Bearer JWT", "output": "user score improvement trend with window functions" }
+      }
     }
 
   },

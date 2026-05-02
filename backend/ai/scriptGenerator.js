@@ -9,8 +9,8 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
-async function generateScript(topic, format = "video") {
-  const prompt = buildScriptPrompt(topic, format);
+async function generateScript(topic, format = "video", difficultyLevel = "intermediate") {
+  const prompt = buildScriptPrompt(topic, format, difficultyLevel);
 
   const response = await openai.chat.completions.create({
     model: "gpt-4o",

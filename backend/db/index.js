@@ -1,5 +1,11 @@
-// Database / Auth Module
-// TODO: Database/Auth developer builds this
-// Handles: user authentication, quiz results, user progress
+const { Pool } = require("pg");
 
-module.exports = {};
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
+
+pool.on("error", (err) => {
+  console.error("Unexpected PostgreSQL client error:", err.message);
+});
+
+module.exports = pool;
