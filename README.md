@@ -20,3 +20,22 @@ An AI-powered application that converts topics into animated reels, videos, meme
 ```bash
 npm install
 npm run dev
+
+
+backend run 
+node index.js
+
+Note :
+U NEED TO INSTALL THE FFMPEG
+1. Install FFmpeg on Windows
+Go to https://ffmpeg.org/download.html → Windows builds → download from https://www.gyan.dev/ffmpeg/builds/ → download ffmpeg-release-essentials.zip
+Extract it, then add to PATH:
+powershell# Replace with your actual extracted path
+[System.Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\ffmpeg\bin", "Machine")
+Then close and reopen PowerShell and verify:
+powershell
+ffmpeg -version
+
+2. INSTALL THE RUNWAY PACKAGE
+npm install @runwayml/sdk axios
+
