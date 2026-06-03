@@ -1,0 +1,84 @@
+/* [project]/styles/animations.css [app-client] (css) */
+.glass-hover {
+  transition: transform .24s, box-shadow .24s, border-color .24s;
+}
+
+.glass-hover:hover {
+  transform: translateY(-2px)scale(1.01);
+}
+
+.kid-bounce {
+  animation: 1.2s ease-in-out infinite kidBounce;
+}
+
+.float-soft {
+  animation: 2.8s ease-in-out infinite floatSoft;
+}
+
+.pulse-rainbow {
+  animation: 2s ease-in-out infinite pulseRainbow;
+}
+
+@keyframes kidBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulseRainbow {
+  0%, 100% {
+    box-shadow: 0 0 #ff5c8d73;
+  }
+
+  50% {
+    box-shadow: 0 0 0 12px #ff5c8d00;
+  }
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px)scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)scale(1);
+  }
+}
+
+.step-in {
+  animation: .28s ease-out stepIn;
+}
+
+@keyframes missionFlip {
+  from {
+    opacity: 0;
+    transform: translateY(6px)rotateX(8deg)scale(.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)rotateX(0)scale(1);
+  }
+}
+
+.mission-flip {
+  animation: .38s ease-out missionFlip;
+}
+
+/*# sourceMappingURL=styles_animations_css_0w3-wzy._.single.css.map*/
