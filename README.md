@@ -39,3 +39,38 @@ ffmpeg -version
 2. INSTALL THE RUNWAY PACKAGE
 npm install @runwayml/sdk axios
 
+
+ARCHITECTURE OVERVIEW:
+
+The system follows this pipeline:
+
+1. Frontend (React / Expo)
+   - User enters a topic or question
+   - Sends request to backend API
+   - Displays generated video (reel)
+
+2. Backend (Node.js + Express)
+   - Handles API requests from frontend
+   - Routes requests to AI services
+   - Manages overall workflow
+
+3. AI Script Generation (Gemini API)
+   - Takes user topic as input
+   - Generates structured script in format:
+
+     Scene 1: Hook  
+     Scene 2: Explanation  
+     Scene 3: Example  
+     Scene 4: Conclusion  
+
+4. Voice Generation (TTS)
+   - Converts script into audio narration
+
+5. Video Generation Module
+   - Converts script into visual scenes
+   - Combines visuals + audio
+   - Produces final reel-style video
+
+6. Response Flow
+   - Backend returns video URL to frontend
+   - Frontend displays the video
